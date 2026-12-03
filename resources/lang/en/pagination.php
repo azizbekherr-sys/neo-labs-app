@@ -16,4 +16,12 @@ return [
     'previous' => '&laquo; Previous',
     'next' => 'Next &raquo;',
 
+    // Public-site pagination (resources/views/pagination/site.blade.php).
+    'label' => 'Pagination',
+    'summary' => 'Showing :from–:to of :total',
+    'prev_label' => 'Previous',
+    'next_label' => 'Next',
+    'page' => 'Go to page :page',
+    'current' => 'Page :page (current)',
+
 ];

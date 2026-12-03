@@ -45,7 +45,7 @@
         </div>
 
         @if($products->hasPages())
-          <nav class="pagination-wrap" aria-label="Pagination">{{ $products->links() }}</nav>
+          {{ $products->onEachSide(1)->links('pagination.site') }}
         @endif
       </div>
     </section>
