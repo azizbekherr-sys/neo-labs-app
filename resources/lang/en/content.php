@@ -56,6 +56,15 @@ return [
         'image_alt' => ':name product, image :number',
         'mobile_action' => 'Primary product action',
     ],
+    'market' => [
+        'buy' => 'Buy on Uzum Market',
+        'note' => 'Ordering and delivery are handled by Uzum Market. The seller is the :shop shop.',
+        'badge' => 'On sale at Uzum Market',
+        'banner_title' => 'You can buy our products on Uzum Market',
+        'banner_text' => 'Some NEO-LABS products are sold in the :shop shop on Uzum Market. Ordering and delivery are handled by Uzum Market.',
+        'banner_action' => 'Open the shop on Uzum Market',
+        'footer' => 'Shop on Uzum Market',
+    ],
     'article' => [
         'index_title' => 'Articles and news',
         'index_description' => 'Health and product information prepared by the NEO-LABS editorial team.',

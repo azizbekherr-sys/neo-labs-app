@@ -56,6 +56,15 @@ return [
         'image_alt' => 'Продукт :name, изображение :number',
         'mobile_action' => 'Основное действие с продуктом',
     ],
+    'market' => [
+        'buy' => 'Купить на Uzum Market',
+        'note' => 'Заказ и доставку оформляет Uzum Market. Продавец — магазин :shop.',
+        'badge' => 'В продаже на Uzum Market',
+        'banner_title' => 'Нашу продукцию можно купить на Uzum Market',
+        'banner_text' => 'Часть продукции NEO-LABS продаётся в магазине :shop на Uzum Market. Заказ и доставку оформляет Uzum Market.',
+        'banner_action' => 'Перейти в магазин на Uzum Market',
+        'footer' => 'Магазин на Uzum Market',
+    ],
     'article' => [
         'index_title' => 'Статьи и новости',
         'index_description' => 'Материалы о здоровье и продуктах, подготовленные редакцией NEO-LABS.',

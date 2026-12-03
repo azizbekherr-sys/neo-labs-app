@@ -258,6 +258,9 @@
               <a href="{{ route('certificates') }}">{{ __('site.common.certificates') }}</a>
               <a href="{{ route('about') }}">{{ __('О нас') }}</a>
               <a href="{{ route('contacts') }}">{{ __('Контакты') }}</a>
+              @if($uzumShopUrl = \App\Support\Marketplace::shopUrl())
+                <a href="{{ $uzumShopUrl }}" target="_blank" rel="nofollow sponsored noopener">{{ __('content.market.footer') }}</a>
+              @endif
               <a href="{{ route('privacy') }}">{{ __('site.common.privacy') }}</a>
             </div>
           </nav>

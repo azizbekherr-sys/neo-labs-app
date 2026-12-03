@@ -65,9 +65,11 @@
   $ctaHref = route('contacts') . '?product=' . urlencode($name);
   $ctaLabel = __('content.product.contact_consult');
   $ctaExternal = false;
+  $consultHref = $ctaHref;
+  $onUzum = \App\Support\Marketplace::sellsOnUzum($product);
   if ($salesMode === 'external' && $product->external_purchase_url) {
-    $ctaHref = $product->external_purchase_url;
-    $ctaLabel = __('content.product.external_buy');
+    $ctaHref = \App\Support\Marketplace::localize($product->external_purchase_url, $locale);
+    $ctaLabel = $onUzum ? __('content.market.buy') : __('content.product.external_buy');
     $ctaExternal = true;
   } elseif ($salesMode === 'direct') {
     $ctaLabel = __('content.product.direct_buy');
@@ -211,7 +213,13 @@
               <a class="primary-action product-primary-cta" href="{{ $ctaHref }}" @if($ctaExternal) rel="nofollow sponsored noopener" target="_blank" @endif>
                 {{ $ctaLabel }} <span aria-hidden="true">→</span>
               </a>
+              @if($ctaExternal)
+                <a class="secondary-action product-secondary-cta" href="{{ $consultHref }}">{{ __('content.product.contact_consult') }}</a>
+              @endif
             </div>
+            @if($onUzum)
+              <p class="product-market-note">{{ __('content.market.note', ['shop' => \App\Support\Marketplace::shopName()]) }}</p>
+            @endif
             <p class="medical-disclaimer"><span class="product-disclaimer-icon" aria-hidden="true">i</span><span>{{ $disclaimer }}</span></p>
           </div>
         </section>

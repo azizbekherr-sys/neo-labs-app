@@ -36,6 +36,16 @@
           @endif
         </form>
 
+        @if(!request()->filled('q') && ($uzumShopUrl = \App\Support\Marketplace::shopUrl()))
+          <aside class="market-banner" aria-labelledby="market-banner-title">
+            <div class="market-banner__body">
+              <h2 class="market-banner__title" id="market-banner-title">{{ __('content.market.banner_title') }}</h2>
+              <p class="market-banner__text">{{ __('content.market.banner_text', ['shop' => \App\Support\Marketplace::shopName()]) }}</p>
+            </div>
+            <a class="primary-action market-banner__action" href="{{ $uzumShopUrl }}" target="_blank" rel="nofollow sponsored noopener">{{ __('content.market.banner_action') }} <span aria-hidden="true">→</span></a>
+          </aside>
+        @endif
+
         <div class="nl-products-grid catalog-products-grid">
           @forelse($products as $product)
             <x-product-card :product="$product" heading-level="h2" />
