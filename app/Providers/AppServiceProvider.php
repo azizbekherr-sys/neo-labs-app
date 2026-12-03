@@ -3,6 +3,7 @@
 namespace App\Providers;
 
 use App\Support\PublicContentCache;
+use Illuminate\Pagination\Paginator;
 use Illuminate\Support\Facades\Blade;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\View\Compilers\BladeCompiler;
@@ -27,6 +28,8 @@ class AppServiceProvider extends ServiceProvider
     public function boot()
     {
         PublicContentCache::registerInvalidation();
+        // The admin panel is Bootstrap 5; Laravel's default pagination view is Tailwind and rendered unstyled there.
+        Paginator::useBootstrap();
         $this->registerAttributeDirectives();
     }
 
