@@ -64,6 +64,7 @@ return [
         'banner_text' => 'Some NEO-LABS products are sold in the :shop shop on Uzum Market. Ordering and delivery are handled by Uzum Market.',
         'banner_action' => 'Open the shop on Uzum Market',
         'footer' => 'Shop on Uzum Market',
+        'article_title' => 'Products mentioned in this article',
     ],
     'article' => [
         'index_title' => 'Articles and news',
