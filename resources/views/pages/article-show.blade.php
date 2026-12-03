@@ -103,7 +103,7 @@
             <ol>
               @foreach($references as $reference)
                 @php
-                  $referenceLabel = is_array($reference) ? ($reference['title'] ?? $reference['url'] ?? '') : (string) $reference;
+                  $referenceLabel = is_array($reference) ? ($reference['title'] ?? $reference['name'] ?? $reference['url'] ?? '') : (string) $reference;
                   $referenceUrl = is_array($reference) ? ($reference['url'] ?? null) : (filter_var($reference, FILTER_VALIDATE_URL) ? $reference : null);
                 @endphp
                 @if($referenceLabel)
