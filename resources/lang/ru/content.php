@@ -64,6 +64,7 @@ return [
         'banner_text' => 'Часть продукции NEO-LABS продаётся в магазине :shop на Uzum Market. Заказ и доставку оформляет Uzum Market.',
         'banner_action' => 'Перейти в магазин на Uzum Market',
         'footer' => 'Магазин на Uzum Market',
+        'article_title' => 'Продукты, упомянутые в статье',
     ],
     'article' => [
         'index_title' => 'Статьи и новости',

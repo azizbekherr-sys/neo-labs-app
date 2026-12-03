@@ -64,6 +64,7 @@ return [
         'banner_text' => 'Ayrim mahsulotlarimiz Uzum Market’dagi :shop do‘konida sotiladi. Buyurtma va yetkazib berish Uzum Market orqali amalga oshiriladi.',
         'banner_action' => 'Uzum Market’dagi do‘konga o‘tish',
         'footer' => 'Uzum Market’dagi do‘kon',
+        'article_title' => 'Maqolada tilga olingan mahsulotlar',
     ],
     'article' => [
         'index_title' => 'Maqolalar va yangiliklar',

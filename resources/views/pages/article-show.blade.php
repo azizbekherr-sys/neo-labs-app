@@ -11,6 +11,7 @@
   $authorRole = \App\Support\Content::localized($article, 'author_role', $locale);
   $reviewerRole = \App\Support\Content::localized($article, 'reviewer_role', $locale);
   $references = $article->{'references_' . $locale} ?: [];
+  $articleProducts = \App\Support\ArticleProducts::mentionedIn(\App\Support\Content::localized($article, 'description', $locale));
   $faqs = collect($article->{'faqs_' . $locale} ?: [])
     ->filter(fn ($faq) => is_array($faq) && trim((string) ($faq['question'] ?? '')) !== '' && trim((string) ($faq['answer'] ?? '')) !== '')
     ->values()->all();
@@ -99,6 +100,8 @@
             <p>{{ $locale === 'uz' ? 'Maqola matni vaqtincha mavjud emas.' : ($locale === 'en' ? 'The article content is temporarily unavailable.' : 'Содержание статьи временно недоступно.') }}</p>
           @endif
         </div>
+
+        <x-article-products :products="$articleProducts" />
 
         @if(is_array($references) && count($references))
           <section class="article-references" aria-labelledby="references-title">
