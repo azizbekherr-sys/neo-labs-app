@@ -2006,3 +2006,28 @@ textarea {
     background-position: 0% 50%;
   }
 }
+
+/* "On sale at Uzum Market" chip on product cards (home page and catalog). */
+.nl-product-card__market {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  width: fit-content;
+  margin: 0 0 8px;
+  padding: 4px 10px;
+  font-size: .78rem;
+  font-weight: 700;
+  line-height: 1.3;
+  color: #285c31;
+  border: 1px solid #cfe0d2;
+  border-radius: 999px;
+  background: #f1f8f2;
+}
+.nl-product-card__market::before {
+  content: "";
+  width: 7px;
+  height: 7px;
+  flex: none;
+  border-radius: 50%;
+  background: #347d3d;
+}

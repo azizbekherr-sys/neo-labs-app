@@ -56,6 +56,15 @@ return [
         'image_alt' => ':name mahsuloti, :number-rasm',
         'mobile_action' => 'Mahsulot bo‘yicha asosiy amal',
     ],
+    'market' => [
+        'buy' => 'Uzum Market’da sotib olish',
+        'note' => 'Buyurtma va yetkazib berish Uzum Market orqali amalga oshiriladi. Sotuvchi — :shop do‘koni.',
+        'badge' => 'Uzum Market’da sotuvda',
+        'banner_title' => 'Mahsulotlarimizni Uzum Market’da xarid qilishingiz mumkin',
+        'banner_text' => 'Ayrim mahsulotlarimiz Uzum Market’dagi :shop do‘konida sotiladi. Buyurtma va yetkazib berish Uzum Market orqali amalga oshiriladi.',
+        'banner_action' => 'Uzum Market’dagi do‘konga o‘tish',
+        'footer' => 'Uzum Market’dagi do‘kon',
+    ],
     'article' => [
         'index_title' => 'Maqolalar va yangiliklar',
         'index_description' => 'NEO-LABS tahririyati tayyorlagan salomatlik va mahsulotlar haqidagi materiallar.',

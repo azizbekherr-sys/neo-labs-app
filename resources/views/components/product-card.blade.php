@@ -57,6 +57,9 @@
 
   <div class="nl-product-card__content">
     <p class="nl-product-card__benefit">{{ $benefit }}</p>
+    @if(\App\Support\Marketplace::sellsOnUzum($product))
+      <p class="nl-product-card__market">{{ __('content.market.badge') }}</p>
+    @endif
     <{{ $headingLevel }} class="nl-product-card__title">{{ $name }}</{{ $headingLevel }}>
     <p class="nl-product-card__description">{{ $description }}</p>
     <span class="nl-product-card__disclaimer">{{ $disclaimer }}</span>
