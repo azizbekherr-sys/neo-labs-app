@@ -11,6 +11,9 @@
   $authorRole = \App\Support\Content::localized($article, 'author_role', $locale);
   $reviewerRole = \App\Support\Content::localized($article, 'reviewer_role', $locale);
   $references = $article->{'references_' . $locale} ?: [];
+  $faqs = collect($article->{'faqs_' . $locale} ?: [])
+    ->filter(fn ($faq) => is_array($faq) && trim((string) ($faq['question'] ?? '')) !== '' && trim((string) ($faq['answer'] ?? '')) !== '')
+    ->values()->all();
   $keywordList = $article->{'keywords_' . $locale} ?: [];
   $metaKeywords = $keywordList ? implode(', ', $keywordList) : null;
   $ogTitle = \App\Support\Content::localized($article, 'og_title', $locale);
@@ -115,5 +118,7 @@
         @endif
       </article>
     </div>
+    {{-- Visible FAQ plus FAQPage schema, same component as the production page. --}}
+    <x-faq :items="$faqs" />
   </main>
 </x-layouts.index>
