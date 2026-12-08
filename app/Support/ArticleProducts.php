@@ -13,7 +13,12 @@ class ArticleProducts
 {
     public static function mentionedIn(?string $html, int $limit = 4): Collection
     {
-        if (!preg_match_all('#/(?:uz|ru|en)/product/(\d+)#', (string) $html, $matches)) {
+        // Only links to this site's own product pages count: marketplace URLs (uzum.uz/uz/product/...)
+        // share the same path shape and must not be mistaken for a product id.
+        $host = preg_quote((string) parse_url((string) config('app.url'), PHP_URL_HOST), '#');
+        $pattern = '#href=["\'](?:https?://(?:www\.)?' . $host . ')?/(?:uz|ru|en)/product/(\d+)(?=[/"\'?\#])#i';
+
+        if (!preg_match_all($pattern, (string) $html, $matches)) {
             return collect();
         }
 
